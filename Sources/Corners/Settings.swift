@@ -14,6 +14,7 @@ final class Settings {
     var radius: Double { didSet { save(radius, "radius") } }  // used when not matching the display
     var corners: CACornerMask { didSet { save(Int(corners.rawValue), "corners") } }
     var fullScreen: Bool { didSet { save(fullScreen, "fullScreen") } }
+    var inScreenshots: Bool { didSet { save(inScreenshots, "inScreenshots") } }
 
     /// Radius of the first screen's own corners, for display. Set by the app, never saved.
     var displayRadius = 0.0
@@ -26,6 +27,7 @@ final class Settings {
         radius = defaults.double(forKey: "radius")
         corners = CACornerMask(rawValue: UInt(defaults.integer(forKey: "corners")))
         fullScreen = defaults.bool(forKey: "fullScreen")
+        inScreenshots = defaults.bool(forKey: "inScreenshots")  // off by default
     }
 
     private func save(_ value: Any, _ key: String) {

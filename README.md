@@ -71,6 +71,9 @@ its settings appear. Close them and it carries on in the background.
 - **Match the display** gives each screen the exact radius of its own hardware
   corners. An external monitor borrows the built-in panel's.
 - **Radius** sets your own value, from 0 to 40 pt, and switches matching off.
+- **Show in screenshots** is off by default. Turn it on if your screenshot tool
+  freezes the screen while you select: otherwise the corners vanish from that
+  frozen picture.
 - **Quit Corners** stops it.
 
 ## How it works
@@ -107,8 +110,8 @@ away with the app when you swipe, and they sit under the menu bar, so it covers
 them when it drops down. They're updated when you switch Spaces, never by
 watching the cursor.
 
-**Screenshots don't see it.** The windows are excluded from screenshots and
-screen sharing, the same as the real corners of the glass.
+**Screenshots don't see it.** By default the windows are excluded from
+screenshots and screen sharing, the same as the real corners of the glass.
 
 ## Performance
 
@@ -120,7 +123,7 @@ Measured on a MacBook Air (M3) running macOS 27.
 | CPU while idle | 0.0 % |
 | Wakeups while idle | none: no timers, no polling, no redraws |
 | App size | 0.2 MB without the icon |
-| Code | ~530 lines of Swift |
+| Code | ~540 lines of Swift |
 
 The corner layers are touched only when you change a setting, switch Spaces or
 change displays, such as a monitor plugged in or a new resolution. Display

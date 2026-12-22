@@ -78,6 +78,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func update(_ overlay: Overlay, in area: NSRect, radius: CGFloat) {
+        let sharing: NSWindow.SharingType = settings.inScreenshots ? .readOnly : .none
+        if overlay.sharingType != sharing { overlay.sharingType = sharing }
         if settings.enabled, radius > 0, settings.corners.contains(overlay.corner) {
             overlay.show(in: area, radius: radius)
         } else {

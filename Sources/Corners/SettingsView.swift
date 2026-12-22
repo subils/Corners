@@ -38,6 +38,10 @@ struct SettingsView: View {
                 }
                 .disabled(!settings.enabled)
                 Section {
+                    Toggle(isOn: $settings.inScreenshots) {
+                        Text("Show in screenshots")
+                        Text("Turn on if your screenshot tool freezes the screen and the corners vanish.")
+                    }
                     Toggle(isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin)) {
                         Text("Open at login")
                         if let loginError { Text(loginError).foregroundStyle(.red) }
